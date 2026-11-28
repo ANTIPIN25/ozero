@@ -13,11 +13,10 @@
     html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     
-    /* Шапка с фото домика */
+    /* Шапка с фото домиков (теперь берет из файла aframe.jpg) */
     header {
       position: relative; color: #fff; padding: 140px 20px 120px; text-align: center; overflow: hidden;
-      /* Вставляем фото A-Frame на фон. Временно ссылка, потом заменим на твой файл */
-      background-image: linear-gradient(rgba(26,60,40,0.7), rgba(26,60,40,0.8)), url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-image: linear-gradient(rgba(26,60,40,0.6), rgba(26,60,40,0.8)), url('aframe.jpg');
       background-size: cover; background-position: center;
     }
     header h1, header p, .header-badge { position: relative; z-index: 2; }
@@ -53,17 +52,17 @@
     .rent-card { background: #fff; border: 1px solid #e9ecef; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s; }
     .rent-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
     
-    /* Фото карточек */
+    /* Фото карточек (берет из файлов dome.jpg и aframe.jpg) */
     .rent-img { height: 220px; background-size: cover; background-position: center; position: relative; background-color: #e9ecef; }
     .rent-img::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%); }
     .rent-img-text { position: absolute; bottom: 15px; left: 15px; right: 15px; color: #fff; font-size: 1.3rem; font-weight: bold; z-index: 2; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
 
-    /* Ссылки на фото (более надежные) */
-    .img-dome { background-image: url('https://images.unsplash.com/photo-1582299339681-7a4b8d881a15?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
-    .img-aframe { background-image: url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
-    .img-boat { background-image: url('https://images.unsplash.com/photo-1626248801379-51a0748a5f96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
-    .img-fish { background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
-    .img-hookah { background-image: url('https://images.unsplash.com/photo-1579208570378-8c970854bc23?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+    .img-dome { background-image: url('dome.jpg'); }
+    .img-aframe { background-image: url('aframe.jpg'); }
+    /* Для остальных пока оставим цветные заглушки, чтобы не было пустоты */
+    .img-boat { background-color: #2980b9; }
+    .img-fish { background-color: #27ae60; }
+    .img-hookah { background-color: #8e44ad; }
 
     .rent-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
     .rent-content h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.2rem; }
@@ -92,21 +91,20 @@
 
     footer { background: var(--primary-dark); color: #cfe4d3; text-align: center; padding: 30px 20px; margin-top: 40px; font-size: 0.95rem; }
 
-    /* Адаптив для телефонов (уменьшаем карточки) */
+    /* Адаптив */
     @media (max-width: 768px) {
       header h1 { font-size: 2rem; }
       nav ul { flex-direction: column; display: none; }
       nav ul.open { display: flex; }
       .burger { display: block; width: 100%; padding: 15px; background: #fff; border: none; font-size: 1.3rem; color: var(--primary); cursor: pointer; font-weight: bold; }
       
-      /* Уменьшаем отступы в карточках для мобильных */
-      .rent-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } /* По 2 карточки в ряд */
+      .rent-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .rent-card { border-radius: 10px; }
-      .rent-img { height: 120px; } /* Уменьшили фото */
+      .rent-img { height: 120px; }
       .rent-img-text { font-size: 0.9rem; bottom: 8px; left: 8px; right: 8px; }
       .rent-content { padding: 10px; }
       .rent-content h3 { font-size: 0.95rem; margin-bottom: 5px; }
-      .rent-features { display: none; } /* Скрываем список преимуществ для экономии места */
+      .rent-features { display: none; }
       .price-block { padding: 8px; font-size: 0.8rem; margin-bottom: 10px; }
       .price-row .price-val { font-size: 0.9rem; }
       .btn { padding: 8px 10px; font-size: 0.8rem; }
