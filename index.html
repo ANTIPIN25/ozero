@@ -19,15 +19,22 @@ section{background:#fff;border-radius:16px;padding:40px;margin:30px 0;box-shadow
 section h2{color:var(--primary);font-size:1.8rem;margin-bottom:20px;display:flex;align-items:center;gap:12px}
 section h2::before{content:"";width:8px;height:30px;background:var(--accent);border-radius:4px}
 
-/* --- ОСОБЕННЫЙ БЛОК МЕНЮ --- */
+/* Кнопка для раскрытия меню */
+.menu-toggle-btn {
+  display: block; width: 100%; padding: 15px; background: var(--primary); color: #fff;
+  font-size: 1.1rem; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 20px;
+  transition: background 0.3s;
+}
+.menu-toggle-btn:hover { background: var(--primary-dark); }
+
+/* Блок меню */
 #menu {
-  background-color: #1e3d2b; /* Тёмно-зелёный фон */
-  background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.05) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(255,255,255,0.05) 0%, transparent 20%);
-  color: #f0f7f2;
-  border: 1px solid #2c5e3e;
+  background-color: #1e3d2b; color: #f0f7f2; border: 1px solid #2c5e3e;
 }
 #menu h2 { color: #f0f7f2; }
-#menu h2::before { background-color: #d4af37; } /* Золотая полоска */
+#menu h2::before { background-color: #d4af37; }
+.menu-container { display: none; } /* Скрыто по умолчанию */
+.menu-container.open { display: block; }
 
 .menu-category{margin-bottom:25px}
 .menu-category h3{color:#d4af37;font-size:1.2rem;margin-bottom:15px;border-bottom:1px solid rgba(212,175,55,0.3);padding-bottom:5px;display:inline-block}
@@ -36,9 +43,7 @@ section h2::before{content:"";width:8px;height:30px;background:var(--accent);bor
 .menu-item-info{flex-grow:1;padding-right:10px}
 .menu-item-name{font-weight:600;font-size:0.95rem}
 .menu-item-desc{font-size:0.75rem;color:#b0c4b5;display:block;margin-top:2px}
-.menu-item-price{font-weight:700;color:#d4af37;white-space:nowrap;font-size:0.95rem}
-
-/* Карточки */
+.menu-item-price{font-weight:700;color:#d4af37;white-space:nowrap;font-size:0.95rem}/* Карточки */
 .rent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:20px}
 .rent-card{background:#fff;border:1px solid #e9ecef;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
 .rent-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.1)}
@@ -59,13 +64,15 @@ section h2::before{content:"";width:8px;height:30px;background:var(--accent);bor
 .booking-box{background:#f0f7f2;border:2px dashed var(--primary);border-radius:16px;padding:30px;text-align:center;margin-top:20px}
 .booking-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:20px}
 .booking-buttons .btn{width:auto;min-width:200px}
+
+/* Контакты и Карта (изменено для мобильных) */
 .contact-info{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
 .contact-details p{margin-bottom:10px}
 .map-wrapper{width:100%;height:350px;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
 .map-wrapper iframe{width:100%;height:100%;border:none}
 footer{background:var(--primary-dark);color:#cfe4d3;text-align:center;padding:30px 20px;margin-top:40px;font-size:.95rem}
 
-/* --- АДАПТИВ --- */
+/* АДАПТИВ */
 @media(max-width:768px){
 header h1{font-size:2rem}nav ul{flex-direction:column;display:none}nav ul.open{display:flex}
 .burger{display:block;width:100%;padding:15px;background:#fff;border:none;font-size:1.3rem;color:var(--primary);cursor:pointer;font-weight:bold}
@@ -74,18 +81,22 @@ header h1{font-size:2rem}nav ul{flex-direction:column;display:none}nav ul.open{d
 .rent-content{padding:10px}.rent-content h3{font-size:.95rem;margin-bottom:5px}
 .rent-features{display:none}.price-block{padding:8px;font-size:.8rem;margin-bottom:10px}
 .price-row .price-val{font-size:.9rem}.btn{padding:8px 10px;font-size:.8rem}
-.contact-info{grid-template-columns:1fr}
 section{padding:20px 15px}
 .booking-buttons .btn{width:100%}
 
 /* Меню на телефоне */
 #menu { padding: 20px 15px; }
-.menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; } /* Две колонки */
+.menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
 .menu-category h3 { font-size: 1rem; margin-bottom: 10px; }
 .menu-item { padding-bottom: 4px; }
 .menu-item-name { font-size: 0.85rem; }
 .menu-item-desc { font-size: 0.7rem; }
 .menu-item-price { font-size: 0.85rem; }
+
+/* Карта и контакты в один ряд (как на ПК) на телефоне */
+.contact-info { grid-template-columns: 1fr 1fr; gap: 10px; }
+.contact-details p { font-size: 0.85rem; }
+.map-wrapper { height: 180px; }
 }
 </style>
 </head>
@@ -105,76 +116,80 @@ section{padding:20px 15px}
 <div class="rent-card"><div class="rent-img img-hookah"><div class="rent-img-text">Кальян</div></div><div class="rent-content"><h3>Кальян</h3><ul class="rent-features"><li>Разные вкусы</li></ul><div class="price-block"><div class="price-row"><span>Стоимость</span><span class="price-val">2 000 ₽</span></div></div><a href="https://wa.me/79519211201?text=Кальян" target="_blank" class="btn btn-primary">Заказать</a></div></div>
 </div></section>
 
-<!-- МЕНЮ -->
-<section id="menu"><h2>Меню ресторана</h2>
-<div class="menu-category"><h3>Завтраки</h3><div class="menu-grid">
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кавказский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">300 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Голландский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">350 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Скрэмбл</span><span class="menu-item-desc">Яичница</span></div><div class="menu-item-price">280 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Рисовая каша</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">160 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Сырники</span><span class="menu-item-desc">2 шт</span></div><div class="menu-item-price">240 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Блинчики</span><span class="menu-item-desc">2 шт</span></div><div class="menu-item-price">280 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Масло</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">200 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Омлет</span><span class="menu-item-desc">120 г</span></div><div class="menu-item-price">150 ₽</div></div>
-</div></div>
-<div class="menu-category"><h3>Салаты</h3><div class="menu-grid">
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Цезарь с креветками</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">490 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Цезарь с курицей</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">420 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Салат Чука</span><span class="menu-item-desc">150 г</span></div><div class="menu-item-price">320 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Овощная нарезка</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">300 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Греческий салат</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">350 ₽</div></div>
-</div></div>
-<div class="menu-category"><h3>Супы</h3><div class="menu-grid">
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Лагман</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">350 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Солянка</span><span class="menu-item-desc">300 г</span></div><div class="menu-item-price">350 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Куриный суп</span><span class="menu-item-desc">300 г</span></div><div class="menu-item-price">220 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Шурпа</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">420 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Буглама</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">420 ₽</div></div>
-</div></div>
-<div class="menu-category"><h3>Горячие блюда</h3><div class="menu-grid">
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Долма (халяль)</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">320 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Манты из курицы</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">300 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Манты из баранины</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">360 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Три сестры</span><span class="menu-item-desc">600 г</span></div><div class="menu-item-price">750 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Плов</span><span class="menu-item-desc">320 г</span></div><div class="menu-item-price">350 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Жаркое из курицы</span><span class="menu-item-desc">350 г</span></div><div class="menu-item-price">450 ₽</div></div>
-</div></div>
-<div class="menu-category"><h3>Пицца и выпечка</h3><div class="menu-grid">
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Пепперони</span></div><div class="menu-item-price">460 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Маргарита</span></div><div class="menu-item-price">370 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Сырная</span></div><div class="menu-item-price">400 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Ассорти</span></div><div class="menu-item-price">450 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Хачапури сырные</span></div><div class="menu-item-price">350 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Хачапури с яйцом</span></div><div class="menu-item-price">350 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Самса из курицы</span></div><div class="menu-item-price">120 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Самса из телятины</span></div><div class="menu-item-price">150 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с мясом и зеленью</span></div><div class="menu-item-price">300 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с мясом и картошкой</span></div><div class="menu-item-price">280 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с зеленью и творогом</span></div><div class="menu-item-price">240 ₽</div></div>
-</div></div>
-<div class="menu-category"><h3>Рыба и Мангал</h3><div class="menu-grid">
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Сёмга</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">640 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Форель</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">540 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Баклажан на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кабачок на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Болгарский перец</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">170 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Помидор на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">160 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Грибы на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">170 ₽</div></div>
-</div></div>
-<div class="menu-category"><h3>Десерты и Напитки</h3><div class="menu-grid">
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Трубочки с орехом</span><span class="menu-item-desc">3 шт</span></div><div class="menu-item-price">150 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пахлава</span><span class="menu-item-desc">1 шт</span></div><div class="menu-item-price">150 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Ассорти к чаю</span><span class="menu-item-desc">150 г</span></div><div class="menu-item-price">450 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Медовик</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Гогал</span><span class="menu-item-desc">3 шт</span></div><div class="menu-item-price">120 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Капучино / Латте</span></div><div class="menu-item-price">190 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Эспрессо</span></div><div class="menu-item-price">110 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Американо</span></div><div class="menu-item-price">190 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Чай с чабрецом</span><span class="menu-item-desc">Б/М</span></div><div class="menu-item-price">250/180 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Чай зелёный</span><span class="menu-item-desc">Б/М</span></div><div class="menu-item-price">250/180 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Молочный коктейль</span></div><div class="menu-item-price">250 ₽</div></div>
-<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Безалкогольный коктейль</span></div><div class="menu-item-price">250 ₽</div></div>
-</div></div>
+<!-- МЕНЮ С КНОПКОЙ -->
+<section id="menu">
+  <h2>Меню ресторана</h2>
+  <button class="menu-toggle-btn" onclick="document.querySelector('.menu-container').classList.toggle('open'); this.textContent = this.textContent.includes('Показать') ? 'Скрыть меню' : 'Показать меню ресторана';">Показать меню ресторана</button>
+  <div class="menu-container">
+    <div class="menu-category"><h3>Завтраки</h3><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кавказский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">300 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Голландский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">350 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Скрэмбл</span><span class="menu-item-desc">Яичница</span></div><div class="menu-item-price">280 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Рисовая каша</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">160 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Сырники</span><span class="menu-item-desc">2 шт</span></div><div class="menu-item-price">240 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Блинчики</span><span class="menu-item-desc">2 шт</span></div><div class="menu-item-price">280 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Масло</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">200 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Омлет</span><span class="menu-item-desc">120 г</span></div><div class="menu-item-price">150 ₽</div></div>
+    </div></div>
+    <div class="menu-category"><h3>Салаты</h3><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Цезарь с креветками</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">490 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Цезарь с курицей</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">420 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Салат Чука</span><span class="menu-item-desc">150 г</span></div><div class="menu-item-price">320 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Овощная нарезка</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">300 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Греческий салат</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">350 ₽</div></div>
+    </div></div>
+    <div class="menu-category"><h3>Супы</h3><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Лагман</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">350 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Солянка</span><span class="menu-item-desc">300 г</span></div><div class="menu-item-price">350 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Куриный суп</span><span class="menu-item-desc">300 г</span></div><div class="menu-item-price">220 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Шурпа</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">420 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Буглама</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">420 ₽</div></div>
+    </div></div>
+    <div class="menu-category"><h3>Горячие блюда</h3><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Долма (халяль)</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">320 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Манты из курицы</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">300 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Манты из баранины</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">360 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Три сестры</span><span class="menu-item-desc">600 г</span></div><div class="menu-item-price">750 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Плов</span><span class="menu-item-desc">320 г</span></div><div class="menu-item-price">350 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Жаркое из курицы</span><span class="menu-item-desc">350 г</span></div><div class="menu-item-price">450 ₽</div></div>
+    </div></div>
+    <div class="menu-category"><h3>Пицца и выпечка</h3><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Пепперони</span></div><div class="menu-item-price">460 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Маргарита</span></div><div class="menu-item-price">370 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Сырная</span></div><div class="menu-item-price">400 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Ассорти</span></div><div class="menu-item-price">450 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Хачапури сырные</span></div><div class="menu-item-price">350 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Хачапури с яйцом</span></div><div class="menu-item-price">350 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Самса из курицы</span></div><div class="menu-item-price">120 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Самса из телятины</span></div><div class="menu-item-price">150 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с мясом и зеленью</span></div><div class="menu-item-price">300 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с мясом и картошкой</span></div><div class="menu-item-price">280 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с зеленью и творогом</span></div><div class="menu-item-price">240 ₽</div></div>
+    </div></div>
+    <div class="menu-category"><h3>Рыба и Мангал</h3><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Сёмга</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">640 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Форель</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">540 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Баклажан на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кабачок на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Болгарский перец</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">170 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Помидор на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">160 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Грибы на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">170 ₽</div></div>
+    </div></div>
+    <div class="menu-category"><h3>Десерты и Напитки</h3><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Трубочки с орехом</span><span class="menu-item-desc">3 шт</span></div><div class="menu-item-price">150 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пахлава</span><span class="menu-item-desc">1 шт</span></div><div class="menu-item-price">150 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Ассорти к чаю</span><span class="menu-item-desc">150 г</span></div><div class="menu-item-price">450 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Медовик</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Гогал</span><span class="menu-item-desc">3 шт</span></div><div class="menu-item-price">120 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Капучино / Латте</span></div><div class="menu-item-price">190 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Эспрессо</span></div><div class="menu-item-price">110 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Американо</span></div><div class="menu-item-price">190 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Чай с чабрецом</span><span class="menu-item-desc">Б/М</span></div><div class="menu-item-price">250/180 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Чай зелёный</span><span class="menu-item-desc">Б/М</span></div><div class="menu-item-price">250/180 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Молочный коктейль</span></div><div class="menu-item-price">250 ₽</div></div>
+    <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Безалкогольный коктейль</span></div><div class="menu-item-price">250 ₽</div></div>
+    </div></div>
+  </div>
 </section>
 
 <section id="booking"><h2>Забронировать отдых</h2><div class="booking-box"><h3>Свяжитесь с нами удобным способом</h3><p>Нажмите на кнопку ниже, чтобы написать в WhatsApp или позвонить.</p><div class="booking-buttons"><a href="https://wa.me/79519211201?text=Здравствуйте,%20хочу%20забронировать" target="_blank" class="btn btn-primary">💬 Написать в WhatsApp</a><a href="tel:+79519211201" class="btn btn-outline" style="border:2px solid var(--primary);color:var(--primary);background:#fff;">📞 Позвонить</a></div></div></section>
