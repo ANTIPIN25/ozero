@@ -1,291 +1,186 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>У озера Курбановых — Отдых на природе в Соликамске</title>
-  <style>
-    :root {
-      --primary: #2c6e49; --primary-dark: #1e4d32; --accent: #e67e22; --accent-hover: #d35400;
-      --bg: #f8f9fa; --text: #2c3e50; --text-light: #6c757d;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    
-    /* Шапка с фото домиков (теперь берет из файла aframe.jpg) */
-    header {
-      position: relative; color: #fff; padding: 140px 20px 120px; text-align: center; overflow: hidden;
-      background-image: linear-gradient(rgba(26,60,40,0.6), rgba(26,60,40,0.8)), url('aframe.jpg');
-      background-size: cover; background-position: center;
-    }
-    header h1, header p, .header-badge { position: relative; z-index: 2; }
-    header h1 { font-size: 2.8rem; margin-bottom: 12px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-    header p { font-size: 1.2rem; opacity: 0.95; max-width: 600px; margin: 0 auto; text-shadow: 0 1px 5px rgba(0,0,0,0.5); }
-    .header-badge { display: inline-block; margin-top: 20px; background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.4); padding: 8px 20px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; z-index: 2; }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>У озера Курбановых — Отдых на природе в Соликамске</title>
+<style>
+:root{--primary:#2c6e49;--primary-dark:#1e4d32;--accent:#e67e22;--accent-hover:#d35400;--bg:#f8f9fa;--text:#2c3e50;--text-light:#6c757d}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{position:relative;color:#fff;padding:140px 20px 120px;text-align:center;overflow:hidden;background-image:linear-gradient(rgba(26,60,40,0.6),rgba(26,60,40,0.8)),url('aframe.jpg');background-size:cover;background-position:center}
+header h1,header p,.header-badge{position:relative;z-index:2}header h1{font-size:2.8rem;margin-bottom:12px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,0.5)}
+header p{font-size:1.2rem;opacity:.95;max-width:600px;margin:0 auto;text-shadow:0 1px 5px rgba(0,0,0,0.5)}
+.header-badge{display:inline-block;margin-top:20px;background:rgba(255,255,255,0.2);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,0.4);padding:8px 20px;border-radius:50px;font-size:.95rem;font-weight:600;z-index:2}
+nav{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.08);position:sticky;top:0;z-index:100}
+nav ul{display:flex;justify-content:center;list-style:none;max-width:1000px;margin:0 auto;flex-wrap:wrap}
+nav a{display:block;padding:18px 20px;color:var(--primary);text-decoration:none;font-weight:600;font-size:.95rem;transition:all .3s}
+nav a:hover{background:#f0f7f2;color:var(--primary-dark)}.burger{display:none}
+main{max-width:1000px;margin:0 auto;padding:20px}
+section{background:#fff;border-radius:16px;padding:40px;margin:30px 0;box-shadow:0 4px 20px rgba(0,0,0,0.05);scroll-margin-top:80px}
+section h2{color:var(--primary);font-size:1.8rem;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+section h2::before{content:"";width:8px;height:30px;background:var(--accent);border-radius:4px}
 
-    /* Навигация */
-    nav { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
-    nav ul { display: flex; justify-content: center; list-style: none; max-width: 1000px; margin: 0 auto; flex-wrap: wrap; }
-    nav a { display: block; padding: 18px 20px; color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; }
-    nav a:hover { background: #f0f7f2; color: var(--primary-dark); }
-    .burger { display: none; }
+/* --- ОСОБЕННЫЙ БЛОК МЕНЮ --- */
+#menu {
+  background-color: #1e3d2b; /* Тёмно-зелёный фон */
+  background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.05) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(255,255,255,0.05) 0%, transparent 20%);
+  color: #f0f7f2;
+  border: 1px solid #2c5e3e;
+}
+#menu h2 { color: #f0f7f2; }
+#menu h2::before { background-color: #d4af37; } /* Золотая полоска */
 
-    /* Секции */
-    main { max-width: 1000px; margin: 0 auto; padding: 20px; }
-    section { background: #fff; border-radius: 16px; padding: 40px; margin: 30px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.05); scroll-margin-top: 80px; }
-    section h2 { color: var(--primary); font-size: 1.8rem; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
-    section h2::before { content: ""; width: 8px; height: 30px; background: var(--accent); border-radius: 4px; }
+.menu-category{margin-bottom:25px}
+.menu-category h3{color:#d4af37;font-size:1.2rem;margin-bottom:15px;border-bottom:1px solid rgba(212,175,55,0.3);padding-bottom:5px;display:inline-block}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-item{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,0.1);padding-bottom:6px;align-items:flex-start}
+.menu-item-info{flex-grow:1;padding-right:10px}
+.menu-item-name{font-weight:600;font-size:0.95rem}
+.menu-item-desc{font-size:0.75rem;color:#b0c4b5;display:block;margin-top:2px}
+.menu-item-price{font-weight:700;color:#d4af37;white-space:nowrap;font-size:0.95rem}
 
-    /* Меню */
-    .menu-category { margin-bottom: 30px; }
-    .menu-category h3 { color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 15px; border-bottom: 2px solid var(--accent); padding-bottom: 5px; display: inline-block; }
-    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-    .menu-item { display: flex; justify-content: space-between; border-bottom: 1px dashed #dee2e6; padding-bottom: 8px; align-items: flex-start; }
-    .menu-item-info { flex-grow: 1; padding-right: 15px; }
-    .menu-item-name { font-weight: 600; font-size: 1rem; }
-    .menu-item-desc { font-size: 0.8rem; color: var(--text-light); display: block; margin-top: 2px; }
-    .menu-item-price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+/* Карточки */
+.rent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:20px}
+.rent-card{background:#fff;border:1px solid #e9ecef;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.rent-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.1)}
+.rent-img{height:220px;background-size:cover;background-position:center;position:relative;background-color:#e9ecef}
+.rent-img::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 50%)}
+.rent-img-text{position:absolute;bottom:15px;left:15px;right:15px;color:#fff;font-size:1.3rem;font-weight:bold;z-index:2;text-shadow:0 2px 4px rgba(0,0,0,0.5)}
+.img-dome{background-image:url('dome.jpg')}.img-aframe{background-image:url('aframe.jpg')}.img-boat{background-color:#2980b9}.img-fish{background-color:#27ae60}.img-hookah{background-color:#8e44ad}
+.rent-content{padding:20px;display:flex;flex-direction:column;flex-grow:1}
+.rent-content h3{color:var(--primary-dark);margin-bottom:10px;font-size:1.2rem}
+.rent-features{list-style:none;margin-bottom:15px;flex-grow:1}
+.rent-features li{margin-bottom:5px;font-size:.9rem;display:flex;gap:8px}
+.rent-features li::before{content:"✓";color:var(--primary);font-weight:bold}
+.price-block{background:#f8f9fa;padding:12px;border-radius:8px;font-size:.9rem;margin-bottom:15px}
+.price-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.price-row .price-val{font-weight:bold;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border-radius:8px;font-weight:700;text-decoration:none;transition:.3s;border:none;cursor:pointer;width:100%;text-align:center}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-hover)}
+.booking-box{background:#f0f7f2;border:2px dashed var(--primary);border-radius:16px;padding:30px;text-align:center;margin-top:20px}
+.booking-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:20px}
+.booking-buttons .btn{width:auto;min-width:200px}
+.contact-info{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.contact-details p{margin-bottom:10px}
+.map-wrapper{width:100%;height:350px;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.map-wrapper iframe{width:100%;height:100%;border:none}
+footer{background:var(--primary-dark);color:#cfe4d3;text-align:center;padding:30px 20px;margin-top:40px;font-size:.95rem}
 
-    /* Карточки */
-    .rent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
-    .rent-card { background: #fff; border: 1px solid #e9ecef; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s; }
-    .rent-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    
-    /* Фото карточек (берет из файлов dome.jpg и aframe.jpg) */
-    .rent-img { height: 220px; background-size: cover; background-position: center; position: relative; background-color: #e9ecef; }
-    .rent-img::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%); }
-    .rent-img-text { position: absolute; bottom: 15px; left: 15px; right: 15px; color: #fff; font-size: 1.3rem; font-weight: bold; z-index: 2; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+/* --- АДАПТИВ --- */
+@media(max-width:768px){
+header h1{font-size:2rem}nav ul{flex-direction:column;display:none}nav ul.open{display:flex}
+.burger{display:block;width:100%;padding:15px;background:#fff;border:none;font-size:1.3rem;color:var(--primary);cursor:pointer;font-weight:bold}
+.rent-grid{grid-template-columns:repeat(2,1fr);gap:10px}.rent-card{border-radius:10px}
+.rent-img{height:120px}.rent-img-text{font-size:.9rem;bottom:8px;left:8px;right:8px}
+.rent-content{padding:10px}.rent-content h3{font-size:.95rem;margin-bottom:5px}
+.rent-features{display:none}.price-block{padding:8px;font-size:.8rem;margin-bottom:10px}
+.price-row .price-val{font-size:.9rem}.btn{padding:8px 10px;font-size:.8rem}
+.contact-info{grid-template-columns:1fr}
+section{padding:20px 15px}
+.booking-buttons .btn{width:100%}
 
-    .img-dome { background-image: url('dome.jpg'); }
-    .img-aframe { background-image: url('aframe.jpg'); }
-    /* Для остальных пока оставим цветные заглушки, чтобы не было пустоты */
-    .img-boat { background-color: #2980b9; }
-    .img-fish { background-color: #27ae60; }
-    .img-hookah { background-color: #8e44ad; }
-
-    .rent-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
-    .rent-content h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.2rem; }
-    .rent-features { list-style: none; margin-bottom: 15px; flex-grow: 1; }
-    .rent-features li { margin-bottom: 5px; font-size: 0.9rem; display: flex; gap: 8px; }
-    .rent-features li::before { content: "✓"; color: var(--primary); font-weight: bold; }
-    .price-block { background: #f8f9fa; padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 15px; }
-    .price-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
-    .price-row .price-val { font-weight: bold; color: var(--accent); }
-
-    /* Кнопки */
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; width: 100%; text-align: center; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    
-    /* Блок бронирования */
-    .booking-box { background: #f0f7f2; border: 2px dashed var(--primary); border-radius: 16px; padding: 30px; text-align: center; margin-top: 20px; }
-    .booking-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
-    .booking-buttons .btn { width: auto; min-width: 200px; }
-
-    /* Контакты и карта */
-    .contact-info { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-    .contact-details p { margin-bottom: 10px; }
-    .map-wrapper { width: 100%; height: 350px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .map-wrapper iframe { width: 100%; height: 100%; border: none; }
-
-    footer { background: var(--primary-dark); color: #cfe4d3; text-align: center; padding: 30px 20px; margin-top: 40px; font-size: 0.95rem; }
-
-    /* Адаптив */
-    @media (max-width: 768px) {
-      header h1 { font-size: 2rem; }
-      nav ul { flex-direction: column; display: none; }
-      nav ul.open { display: flex; }
-      .burger { display: block; width: 100%; padding: 15px; background: #fff; border: none; font-size: 1.3rem; color: var(--primary); cursor: pointer; font-weight: bold; }
-      
-      .rent-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .rent-card { border-radius: 10px; }
-      .rent-img { height: 120px; }
-      .rent-img-text { font-size: 0.9rem; bottom: 8px; left: 8px; right: 8px; }
-      .rent-content { padding: 10px; }
-      .rent-content h3 { font-size: 0.95rem; margin-bottom: 5px; }
-      .rent-features { display: none; }
-      .price-block { padding: 8px; font-size: 0.8rem; margin-bottom: 10px; }
-      .price-row .price-val { font-size: 0.9rem; }
-      .btn { padding: 8px 10px; font-size: 0.8rem; }
-      
-      .contact-info { grid-template-columns: 1fr; }
-      .menu-grid { grid-template-columns: 1fr; }
-      section { padding: 20px 15px; }
-      .booking-buttons .btn { width: 100%; }
-    }
-  </style>
+/* Меню на телефоне */
+#menu { padding: 20px 15px; }
+.menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; } /* Две колонки */
+.menu-category h3 { font-size: 1rem; margin-bottom: 10px; }
+.menu-item { padding-bottom: 4px; }
+.menu-item-name { font-size: 0.85rem; }
+.menu-item-desc { font-size: 0.7rem; }
+.menu-item-price { font-size: 0.85rem; }
+}
+</style>
 </head>
 <body>
+<header><h1>У озера Курбановых</h1><p>Отдых на природе, вкусная еда и уютные домики. Ваше идеальное место для перезагрузки.</p><span class="header-badge">📍 Соликамск, ул. Пролетарская, 56 Б, Д</span></header>
+<nav><button class="burger" onclick="document.querySelector('nav ul').classList.toggle('open')">☰ Меню сайта</button><ul><li><a href="#about">О нас</a></li><li><a href="#rent">Домики и беседки</a></li><li><a href="#activities">Развлечения</a></li><li><a href="#menu">Меню</a></li><li><a href="#contacts">Контакты</a></li></ul></nav>
+<main>
+<section id="about"><h2>Добро пожаловать!</h2><p>Мы находимся в живописном уголке Соликамска, прямо у озера. У нас можно вкусно поесть, пожарить шашлыки на мангале, покататься на катамаранах или остановиться в уютном домике на выходные.</p></section>
+<section id="rent"><h2>Домики и беседки</h2><div class="rent-grid">
+<div class="rent-card"><div class="rent-img img-dome"><div class="rent-img-text">Купольные беседки</div></div><div class="rent-content"><h3>Купольные беседки</h3><ul class="rent-features"><li>Панорамный вид</li><li>Мангальная зона</li><li>Мин. 4 часа</li></ul><div class="price-block"><div class="price-row"><span>Большая</span><span class="price-val">2500 ₽/час</span></div><div class="price-row"><span>Средняя</span><span class="price-val">2000 ₽/час</span></div><div class="price-row"><span>Маленькая</span><span class="price-val">1500 ₽/час</span></div></div><a href="https://wa.me/79519211201?text=Хочу купол" target="_blank" class="btn btn-primary">Забронировать</a></div></div>
+<div class="rent-card"><div class="rent-img img-aframe"><div class="rent-img-text">A-Frame (4 места)</div></div><div class="rent-content"><h3>4-х местный дом</h3><ul class="rent-features"><li>Мангальная зона</li><li>Душ</li></ul><div class="price-block"><div class="price-row"><span>Будни</span><span class="price-val">6 000 ₽</span></div><div class="price-row"><span>Выходные</span><span class="price-val">8 000 ₽</span></div></div><a href="https://wa.me/79519211201?text=Хочу 4-местный дом" target="_blank" class="btn btn-primary">Забронировать</a></div></div>
+<div class="rent-card"><div class="rent-img img-aframe"><div class="rent-img-text">A-Frame (6 мест)</div></div><div class="rent-content"><h3>6-ти местный дом</h3><ul class="rent-features"><li>Мангальная зона</li><li>Душ</li></ul><div class="price-block"><div class="price-row"><span>Будни</span><span class="price-val">8 000 ₽</span></div><div class="price-row"><span>Выходные</span><span class="price-val">10 000 ₽</span></div></div><a href="https://wa.me/79519211201?text=Хочу 6-местный дом" target="_blank" class="btn btn-primary">Забронировать</a></div></div>
+</div></section>
+<section id="activities"><h2>Развлечения</h2><div class="rent-grid">
+<div class="rent-card"><div class="rent-img img-boat"><div class="rent-img-text">Катамараны</div></div><div class="rent-content"><h3>Прокат катамаранов</h3><ul class="rent-features"><li>До 4-х человек</li></ul><div class="price-block"><div class="price-row"><span>30 мин</span><span class="price-val">1 000 ₽</span></div></div><a href="https://wa.me/79519211201?text=Катамаран" target="_blank" class="btn btn-primary">Забронировать</a></div></div>
+<div class="rent-card"><div class="rent-img img-fish"><div class="rent-img-text">Рыбалка</div></div><div class="rent-content"><h3>Спортивная рыбалка</h3><ul class="rent-features"><li>Отличный клёв</li></ul><div class="price-block"><div class="price-row"><span>Стоимость</span><span class="price-val" style="color:#27ae60;">Бесплатно</span></div></div><a href="https://wa.me/79519211201?text=Рыбалка" target="_blank" class="btn btn-primary">Уточнить</a></div></div>
+<div class="rent-card"><div class="rent-img img-hookah"><div class="rent-img-text">Кальян</div></div><div class="rent-content"><h3>Кальян</h3><ul class="rent-features"><li>Разные вкусы</li></ul><div class="price-block"><div class="price-row"><span>Стоимость</span><span class="price-val">2 000 ₽</span></div></div><a href="https://wa.me/79519211201?text=Кальян" target="_blank" class="btn btn-primary">Заказать</a></div></div>
+</div></section>
 
-  <header>
-    <h1>У озера Курбановых</h1>
-    <p>Отдых на природе, вкусная еда и уютные домики. Ваше идеальное место для перезагрузки.</p>
-    <span class="header-badge">📍 Соликамск, ул. Пролетарская, 56 Б, Д</span>
-  </header>
+<!-- МЕНЮ -->
+<section id="menu"><h2>Меню ресторана</h2>
+<div class="menu-category"><h3>Завтраки</h3><div class="menu-grid">
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кавказский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">300 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Голландский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">350 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Скрэмбл</span><span class="menu-item-desc">Яичница</span></div><div class="menu-item-price">280 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Рисовая каша</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">160 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Сырники</span><span class="menu-item-desc">2 шт</span></div><div class="menu-item-price">240 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Блинчики</span><span class="menu-item-desc">2 шт</span></div><div class="menu-item-price">280 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Масло</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">200 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Омлет</span><span class="menu-item-desc">120 г</span></div><div class="menu-item-price">150 ₽</div></div>
+</div></div>
+<div class="menu-category"><h3>Салаты</h3><div class="menu-grid">
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Цезарь с креветками</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">490 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Цезарь с курицей</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">420 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Салат Чука</span><span class="menu-item-desc">150 г</span></div><div class="menu-item-price">320 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Овощная нарезка</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">300 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Греческий салат</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">350 ₽</div></div>
+</div></div>
+<div class="menu-category"><h3>Супы</h3><div class="menu-grid">
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Лагман</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">350 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Солянка</span><span class="menu-item-desc">300 г</span></div><div class="menu-item-price">350 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Куриный суп</span><span class="menu-item-desc">300 г</span></div><div class="menu-item-price">220 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Шурпа</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">420 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Буглама</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">420 ₽</div></div>
+</div></div>
+<div class="menu-category"><h3>Горячие блюда</h3><div class="menu-grid">
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Долма (халяль)</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">320 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Манты из курицы</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">300 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Манты из баранины</span><span class="menu-item-desc">250 г</span></div><div class="menu-item-price">360 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Три сестры</span><span class="menu-item-desc">600 г</span></div><div class="menu-item-price">750 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Плов</span><span class="menu-item-desc">320 г</span></div><div class="menu-item-price">350 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Жаркое из курицы</span><span class="menu-item-desc">350 г</span></div><div class="menu-item-price">450 ₽</div></div>
+</div></div>
+<div class="menu-category"><h3>Пицца и выпечка</h3><div class="menu-grid">
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Пепперони</span></div><div class="menu-item-price">460 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Маргарита</span></div><div class="menu-item-price">370 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Сырная</span></div><div class="menu-item-price">400 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пицца Ассорти</span></div><div class="menu-item-price">450 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Хачапури сырные</span></div><div class="menu-item-price">350 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Хачапури с яйцом</span></div><div class="menu-item-price">350 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Самса из курицы</span></div><div class="menu-item-price">120 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Самса из телятины</span></div><div class="menu-item-price">150 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с мясом и зеленью</span></div><div class="menu-item-price">300 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с мясом и картошкой</span></div><div class="menu-item-price">280 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кутаб с зеленью и творогом</span></div><div class="menu-item-price">240 ₽</div></div>
+</div></div>
+<div class="menu-category"><h3>Рыба и Мангал</h3><div class="menu-grid">
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Сёмга</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">640 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Форель</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">540 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Баклажан на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кабачок на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Болгарский перец</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">170 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Помидор на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">160 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Грибы на мангале</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">170 ₽</div></div>
+</div></div>
+<div class="menu-category"><h3>Десерты и Напитки</h3><div class="menu-grid">
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Трубочки с орехом</span><span class="menu-item-desc">3 шт</span></div><div class="menu-item-price">150 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Пахлава</span><span class="menu-item-desc">1 шт</span></div><div class="menu-item-price">150 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Ассорти к чаю</span><span class="menu-item-desc">150 г</span></div><div class="menu-item-price">450 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Медовик</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">150 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Гогал</span><span class="menu-item-desc">3 шт</span></div><div class="menu-item-price">120 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Капучино / Латте</span></div><div class="menu-item-price">190 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Эспрессо</span></div><div class="menu-item-price">110 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Американо</span></div><div class="menu-item-price">190 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Чай с чабрецом</span><span class="menu-item-desc">Б/М</span></div><div class="menu-item-price">250/180 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Чай зелёный</span><span class="menu-item-desc">Б/М</span></div><div class="menu-item-price">250/180 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Молочный коктейль</span></div><div class="menu-item-price">250 ₽</div></div>
+<div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Безалкогольный коктейль</span></div><div class="menu-item-price">250 ₽</div></div>
+</div></div>
+</section>
 
-  <nav>
-    <button class="burger" onclick="document.querySelector('nav ul').classList.toggle('open')">☰ Меню сайта</button>
-    <ul>
-      <li><a href="#about">О нас</a></li>
-      <li><a href="#rent">Домики и беседки</a></li>
-      <li><a href="#activities">Развлечения</a></li>
-      <li><a href="#menu">Меню</a></li>
-      <li><a href="#contacts">Контакты</a></li>
-    </ul>
-  </nav>
-
-  <main>
-    <section id="about">
-      <h2>Добро пожаловать!</h2>
-      <p>Мы находимся в живописном уголке Соликамска, прямо у озера. У нас можно вкусно поесть, пожарить шашлыки на мангале, покататься на катамаранах или остановиться в уютном домике на выходные.</p>
-    </section>
-
-    <section id="rent">
-      <h2>Домики и беседки</h2>
-      <div class="rent-grid">
-        <div class="rent-card">
-          <div class="rent-img img-dome"><div class="rent-img-text">Купольные беседки</div></div>
-          <div class="rent-content">
-            <h3>Купольные беседки</h3>
-            <ul class="rent-features">
-              <li>Панорамный вид на воду</li>
-              <li>Мангальная зона включена</li>
-              <li>Мин. аренда 4 часа</li>
-            </ul>
-            <div class="price-block">
-              <div class="price-row"><span>Большая</span><span class="price-val">2500 ₽/час</span></div>
-              <div class="price-row"><span>Средняя</span><span class="price-val">2000 ₽/час</span></div>
-              <div class="price-row"><span>Маленькая</span><span class="price-val">1500 ₽/час</span></div>
-            </div>
-            <a href="https://wa.me/79519211201?text=Хочу забронировать купол" target="_blank" class="btn btn-primary">Забронировать</a>
-          </div>
-        </div>
-
-        <div class="rent-card">
-          <div class="rent-img img-aframe"><div class="rent-img-text">A-Frame (4 места)</div></div>
-          <div class="rent-content">
-            <h3>Гостиничный дом (4-х местный)</h3>
-            <ul class="rent-features"><li>Своя мангальная зона</li><li>Душ, горячая вода</li></ul>
-            <div class="price-block">
-              <div class="price-row"><span>Будни</span><span class="price-val">6 000 ₽</span></div>
-              <div class="price-row"><span>Выходные</span><span class="price-val">8 000 ₽</span></div>
-            </div>
-            <a href="https://wa.me/79519211201?text=Хочу забронировать 4-местный дом" target="_blank" class="btn btn-primary">Забронировать</a>
-          </div>
-        </div>
-
-        <div class="rent-card">
-          <div class="rent-img img-aframe"><div class="rent-img-text">A-Frame (6 мест)</div></div>
-          <div class="rent-content">
-            <h3>Гостиничный дом (6-ти местный)</h3>
-            <ul class="rent-features"><li>Своя мангальная зона</li><li>Душ, горячая вода</li></ul>
-            <div class="price-block">
-              <div class="price-row"><span>Будни</span><span class="price-val">8 000 ₽</span></div>
-              <div class="price-row"><span>Выходные</span><span class="price-val">10 000 ₽</span></div>
-            </div>
-            <a href="https://wa.me/79519211201?text=Хочу забронировать 6-местный дом" target="_blank" class="btn btn-primary">Забронировать</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="activities">
-      <h2>Развлечения</h2>
-      <div class="rent-grid">
-        <div class="rent-card">
-          <div class="rent-img img-boat"><div class="rent-img-text">Катамараны</div></div>
-          <div class="rent-content">
-            <h3>Прокат катамаранов</h3>
-            <ul class="rent-features"><li>До 4-х человек</li><li>Красивые виды</li></ul>
-            <div class="price-block"><div class="price-row"><span>30 минут</span><span class="price-val">1 000 ₽</span></div></div>
-            <a href="https://wa.me/79519211201?text=Хочу покататься на катамаране" target="_blank" class="btn btn-primary">Забронировать</a>
-          </div>
-        </div>
-        <div class="rent-card">
-          <div class="rent-img img-fish"><div class="rent-img-text">Рыбалка</div></div>
-          <div class="rent-content">
-            <h3>Спортивная рыбалка</h3>
-            <ul class="rent-features"><li>Отличный клёв</li><li>Живописное место</li></ul>
-            <div class="price-block"><div class="price-row"><span>Стоимость</span><span class="price-val" style="color: #27ae60;">Бесплатно</span></div></div>
-            <a href="https://wa.me/79519211201?text=Уточнить по рыбалке" target="_blank" class="btn btn-primary">Уточнить</a>
-          </div>
-        </div>
-        <div class="rent-card">
-          <div class="rent-img img-hookah"><div class="rent-img-text">Кальян</div></div>
-          <div class="rent-content">
-            <h3>Кальян</h3>
-            <ul class="rent-features"><li>Разные вкусы</li><li>Отличное дополнение</li></ul>
-            <div class="price-block"><div class="price-row"><span>Стоимость</span><span class="price-val">2 000 ₽</span></div></div>
-            <a href="https://wa.me/79519211201?text=Заказать кальян" target="_blank" class="btn btn-primary">Заказать</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="menu">
-      <h2>Меню ресторана</h2>
-      <div class="menu-category">
-        <h3>Завтраки</h3>
-        <div class="menu-grid">
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Кавказский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">300 ₽</div></div>
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Голландский сыр</span><span class="menu-item-desc">100 г</span></div><div class="menu-item-price">350 ₽</div></div>
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Скрэмбл с помидором</span><span class="menu-item-desc">Яичница</span></div><div class="menu-item-price">280 ₽</div></div>
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Сырники со сметаной</span><span class="menu-item-desc">2 шт</span></div><div class="menu-item-price">240 ₽</div></div>
-        </div>
-      </div>
-
-      <div class="menu-category">
-        <h3>Салаты и Супы</h3>
-        <div class="menu-grid">
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Цезарь с креветками</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">490 ₽</div></div>
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Греческий салат</span><span class="menu-item-desc">200 г</span></div><div class="menu-item-price">350 ₽</div></div>
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Лагман Уйгурский</span><span class="menu-item-desc">400 г</span></div><div class="menu-item-price">350 ₽</div></div>
-          <div class="menu-item"><div class="menu-item-info"><span class="menu-item-name">Солянка</span><span class="menu-item-desc">300 г</span></div><div class="menu-item-price">350 ₽</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="booking">
-      <h2>Забронировать отдых</h2>
-      <div class="booking-box">
-        <h3>Свяжитесь с нами удобным способом</h3>
-        <p>Нажмите на кнопку ниже, чтобы написать в WhatsApp или позвонить.</p>
-        <div class="booking-buttons">
-          <a href="https://wa.me/79519211201?text=Здравствуйте,%20хочу%20забронировать" target="_blank" class="btn btn-primary">💬 Написать в WhatsApp</a>
-          <a href="tel:+79519211201" class="btn btn-outline" style="border: 2px solid var(--primary); color: var(--primary); background: #fff;">📞 Позвонить</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacts">
-      <h2>Как нас найти</h2>
-      <div class="contact-info">
-        <div class="contact-details">
-          <p><strong>Адрес:</strong><br>Соликамск, ул. Пролетарская, 56 Б, Д</p>
-          <p><strong>Телефон:</strong><br><a href="tel:+79519211201" style="color:var(--primary); font-weight:bold; text-decoration:none;">+7 (951) 921-12-01</a></p>
-          <p><strong>Режим работы:</strong><br>Пн-Чт: 10:00 - 22:00<br>Пт-Вс: 10:00 - 00:00</p>
-        </div>
-        <div class="map-wrapper">
-          <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8e9e0c7e6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c&source=constructor" width="100%" height="100%" frameborder="0"></iframe>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 «У озера Курбановых» · Соликамск. Сайт создан в демонстрационных целях.
-  </footer>
-
-  <script>
-    document.querySelectorAll('nav a').forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-        document.querySelector('nav ul').classList.remove('open');
-      });
-    });
-  </script>
+<section id="booking"><h2>Забронировать отдых</h2><div class="booking-box"><h3>Свяжитесь с нами удобным способом</h3><p>Нажмите на кнопку ниже, чтобы написать в WhatsApp или позвонить.</p><div class="booking-buttons"><a href="https://wa.me/79519211201?text=Здравствуйте,%20хочу%20забронировать" target="_blank" class="btn btn-primary">💬 Написать в WhatsApp</a><a href="tel:+79519211201" class="btn btn-outline" style="border:2px solid var(--primary);color:var(--primary);background:#fff;">📞 Позвонить</a></div></div></section>
+<section id="contacts"><h2>Как нас найти</h2><div class="contact-info"><div class="contact-details"><p><strong>Адрес:</strong><br>Соликамск, ул. Пролетарская, 56 Б, Д</p><p><strong>Телефон:</strong><br><a href="tel:+79519211201" style="color:var(--primary);font-weight:bold;text-decoration:none;">+7 (951) 921-12-01</a></p><p><strong>Режим работы:</strong><br>Пн-Чт: 10:00 - 22:00<br>Пт-Вс: 10:00 - 00:00</p></div><div class="map-wrapper"><iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8e9e0c7e6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c6e6c&source=constructor" width="100%" height="100%" frameborder="0"></iframe></div></div></section>
+</main>
+<footer>© 2026 «У озера Курбановых» · Соликамск. Сайт создан в демонстрационных целях.</footer>
+<script>document.querySelectorAll('nav a').forEach(link=>{link.addEventListener('click',e=>{e.preventDefault();const target=document.querySelector(link.getAttribute('href'));if(target)target.scrollIntoView({behavior:'smooth'});document.querySelector('nav ul').classList.remove('open')})})</script>
 </body>
 </html>
